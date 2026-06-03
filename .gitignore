@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+venv/
+.venv/
+env/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Raw survey data — CANNOT be redistributed per Pew Research Center terms.
+# Each user must download the .sav themselves (see data/README.md).
+data/raw/
+*.sav
+*.zip
+
+# Generated analysis outputs (reproducible by running the notebooks)
+data/processed/*.csv
+data/processed/*.parquet
+figures/
+*.png
+*.jpg
+*.html
+
+# Databases
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+
+# Environment / secrets
+.env
+*.env
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

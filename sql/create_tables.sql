@@ -28,7 +28,19 @@ CREATE TABLE responses (
     RACESURV28_c           REAL,
     RACESURV28_d           REAL,
     RACESURV28_f           REAL,
-    RACESURV28_g           REAL
+    RACESURV28_g           REAL,
+
+    -- BLM descriptors (1=Extremely well .. 5=Not well at all, 6=DK enough to say)
+    BLM2_a                 REAL,   -- Empowering
+    BLM2_b                 REAL,   -- Inclusive
+    BLM2_c                 REAL,   -- Divisive
+    BLM2_d                 REAL,   -- Dangerous
+
+    -- BLM effectiveness (1=Extremely effective .. 5=Not at all effective)
+    BLMEFFECT_a            REAL,   -- Attention to racism
+    BLMEFFECT_b            REAL,   -- Improving Black lives
+    BLMEFFECT_c            REAL,   -- Police accountability
+    BLMEFFECT_d            REAL    -- Improving race relations
 );
 
 CREATE INDEX idx_responses_race    ON responses (race);

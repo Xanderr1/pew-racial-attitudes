@@ -20,11 +20,35 @@ import pandas as pd
 REFUSED_CODE = 99
 
 # The six "treated less fairly" domains (RACESURV28 battery). Item 'e' is not
-# in this wave; a/b/c/d/f/g are the six asked.
+# in this wave; a/b/c/d/f/g are the six asked. Domain text from the W126
+# questionnaire (RACESURV28).
 TREATMENT_DOMAINS = [
     "RACESURV28_a_W126", "RACESURV28_b_W126", "RACESURV28_c_W126",
     "RACESURV28_d_W126", "RACESURV28_f_W126", "RACESURV28_g_W126",
 ]
+DOMAIN_LABELS = {
+    "RACESURV28_a": "Hiring, pay & promotions",
+    "RACESURV28_b": "Stores or restaurants",
+    "RACESURV28_c": "Loans or mortgages",
+    "RACESURV28_d": "Dealing with the police",
+    "RACESURV28_f": "Voting in elections",
+    "RACESURV28_g": "Seeking medical treatment",
+}
+
+# BLM2 descriptor battery (a-d) and BLMEFFECT battery (a-d). Item text from the
+# W126 questionnaire.
+BLM_DESCRIPTORS = ["BLM2_a_W126", "BLM2_b_W126", "BLM2_c_W126", "BLM2_d_W126"]
+DESCRIPTOR_LABELS = {
+    "BLM2_a": "Empowering", "BLM2_b": "Inclusive",
+    "BLM2_c": "Divisive",   "BLM2_d": "Dangerous",
+}
+BLM_EFFECT = ["BLMEFFECT_a_W126", "BLMEFFECT_b_W126", "BLMEFFECT_c_W126", "BLMEFFECT_d_W126"]
+EFFECT_LABELS = {
+    "BLMEFFECT_a": "Attention to racism",
+    "BLMEFFECT_b": "Improving Black lives",
+    "BLMEFFECT_c": "Police accountability",
+    "BLMEFFECT_d": "Improving race relations",
+}
 
 WEIGHT_COL = "WEIGHT_W126"
 
@@ -140,8 +164,9 @@ def build_analysis_frame(df: pd.DataFrame, meta) -> pd.DataFrame:
     out["blm_raw"] = refused_to_nan(df["BLM_W126"])
     out["racial_fairness_index"] = racial_fairness_index(df)
 
-    # Keep the six treatment-domain items (refusals -> NaN) for per-domain EDA
-    for c in TREATMENT_DOMAINS:
+    # Keep the battery items (refusals -> NaN) for per-item EDA, named without
+    # the _W126 suffix to match the SQL schema and label dicts.
+    for c in TREATMENT_DOMAINS + BLM_DESCRIPTORS + BLM_EFFECT:
         if c in df.columns:
             out[c.replace("_W126", "")] = refused_to_nan(df[c])
 

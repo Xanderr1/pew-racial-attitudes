@@ -12,7 +12,7 @@ survey-weighted and **validated against Pew's own published figures**.
 
 *All figures survey-weighted (n = 5,073).*
 
-- **Partisanship is the dominant divide.** ~83% of Democrats vs ~22% of Republicans support BLM
+- **Partisanship is the dominant divide.**   ~84% of Democrats vs ~17% of Republicans support BLM
   — the largest gap of any factor (chi-square Cramér's V = **0.67**, very large).
 - **Race matters too, even net of party.** Black adults are most supportive (~81%); in a weighted
   logistic model, Black respondents have ~2× the odds of supporting BLM vs White respondents,
